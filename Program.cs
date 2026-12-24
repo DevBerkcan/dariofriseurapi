@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.EnsureRuntimeSecrets();
 
 // Add services to the container
 builder.Services.AddControllers();
@@ -58,6 +59,7 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+app.LogMissingOptionalSecrets();
 
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
